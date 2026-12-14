@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dakar Découverte</title>
+  <link href="./dist/output.css" rel="stylesheet">
+</head>
+
+<body class="min-h-screen bg-white font-sans text-slate-800 antialiased">
+
+  <!-- En-tête -->
+  <header class="bg-teal-900 text-white">
+    <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
+      <a href="index.html" class="text-xl font-bold tracking-tight hover:text-amber-300">
+        Dakar Découverte
+      </a>
+
+      <ul class="flex flex-wrap items-center gap-2 text-sm font-medium">
+        <li><a href="index.html" class="rounded-md bg-teal-800 px-3 py-2">Accueil</a></li>
+        <li><a href="liste.html" class="rounded-md px-3 py-2 hover:bg-teal-800">Les lieux</a></li>
+        <li><a href="proposer.html" class="rounded-md px-3 py-2 hover:bg-teal-800">Proposer un lieu</a></li>
+      </ul>
+    </nav>
+
+    <!-- Hero -->
+    <div class="mx-auto flex max-w-6xl flex-col gap-10 px-6 pb-16 pt-12 md:flex-row md:items-center md:pb-24 md:pt-20">
+      <div class="md:w-3/5">
+        <h1 class="text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+          Dakar se découvre à pied, à l’ombre ou les pieds dans l’eau.
+        </h1>
+
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-teal-100">
+          Trouvez des lieux culturels, des plages, des sites naturels et de bonnes adresses dans la région de Dakar, puis gardez vos préférés.
+        </p>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href="liste.html" class="rounded-lg bg-amber-400 px-6 py-3 text-center font-semibold text-teal-950 hover:bg-amber-300">
+            Voir les lieux
+          </a>
+
+          <a href="proposer.html" class="rounded-lg border-2 border-teal-300 px-6 py-3 text-center font-semibold text-white hover:bg-teal-800">
+            Proposer un lieu
+          </a>
+        </div>
+      </div>
+
+      <!-- Catégories -->
+      <ul class="grid grid-cols-3 gap-3 md:w-2/5 md:grid-cols-1">
+        <li class="rounded-xl bg-amber-400 p-4 text-teal-950">
+          <span class="block text-lg font-bold">Culture</span>
+          <span class="text-sm">Musées, monuments, îles</span>
+        </li>
+
+        <li class="rounded-xl bg-emerald-400 p-4 text-teal-950">
+          <span class="block text-lg font-bold">Nature</span>
+          <span class="text-sm">Lacs, côtes, parcs</span>
+        </li>
+
+        <li class="rounded-xl bg-sky-400 p-4 text-teal-950">
+          <span class="block text-lg font-bold">Loisirs</span>
+          <span class="text-sm">Plages, sorties, détente</span>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Présentation -->
+    <section class="mx-auto max-w-6xl px-6 py-16">
+      <h2 class="text-3xl font-bold text-teal-900">Ce que vous pouvez faire</h2>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        <div class="border-l-4 border-teal-700 pl-4">
+          <h3 class="text-lg font-semibold">Parcourir</h3>
+          <p class="mt-2 leading-relaxed text-slate-600">
+            Explorez les lieux sous forme de cartes avec photo, catégorie et adresse.
+          </p>
+        </div>
+
+        <div class="border-l-4 border-teal-700 pl-4">
+          <h3 class="text-lg font-semibold">Chercher et filtrer</h3>
+          <p class="mt-2 leading-relaxed text-slate-600">
+            Retrouvez une adresse par son nom ou réduisez la liste à une catégorie.
+          </p>
+        </div>
+
+        <div class="border-l-4 border-teal-700 pl-4">
+          <h3 class="text-lg font-semibold">Garder ses favoris</h3>
+          <p class="mt-2 leading-relaxed text-slate-600">
+            Conservez les lieux qui vous plaisent et consultez leur fiche détaillée.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lieux à la une -->
+    <section class="bg-slate-100">
+      <div class="mx-auto max-w-6xl px-6 py-16">
+
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <h2 class="text-3xl font-bold text-teal-900">Lieux à la une</h2>
+
+          <a href="liste.html" class="font-semibold text-teal-800 underline underline-offset-4 hover:text-teal-600">
+            Voir tous les lieux
+          </a>
+        </div>
+
+        <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+          <!-- ÎLE DE GOREE -->
+          <article class="flex flex-col overflow-hidden rounded-xl bg-white shadow-md">
+            <div class="relative h-48 overflow-hidden">
+              <img src="images/goree.jpg" alt="Île de Gorée" class="h-full w-full object-cover">
+
+              <span class="absolute bottom-4 left-4 rounded bg-white/90 px-2 py-1 text-sm font-semibold text-teal-950">
+                Culture
+              </span>
+            </div>
+
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="text-xl font-bold">Île de Gorée</h3>
+              <p class="text-sm text-slate-500">Dakar, Sénégal</p>
+
+              <p class="mt-3 flex-1 leading-relaxed text-slate-600">
+                Un lieu historique incontournable, connu pour son patrimoine culturel et ses maisons colorées.
+              </p>
+
+              <a href="liste.html" class="mt-5 inline-block rounded-lg bg-teal-800 px-4 py-2 text-center font-semibold text-white hover:bg-teal-700">
+                Voir la fiche
+              </a>
+            </div>
+          </article>
+
+          <!-- LAC ROSE -->
+          <article class="flex flex-col overflow-hidden rounded-xl bg-white shadow-md">
+            <div class="relative h-48 overflow-hidden">
+              <img src="images/lac-rose.jpg" alt="Lac Rose" class="h-full w-full object-cover">
+
+              <span class="absolute bottom-4 left-4 rounded bg-white/90 px-2 py-1 text-sm font-semibold text-teal-950">
+                Nature
+              </span>
+            </div>
+
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="text-xl font-bold">Lac Rose</h3>
+              <p class="text-sm text-slate-500">Lac Retba, Niaga</p>
+
+              <p class="mt-3 flex-1 leading-relaxed text-slate-600">
+                Un lac salé aux reflets roses, bordé de dunes, où l’on observe la récolte du sel.
+              </p>
+
+              <a href="liste.html" class="mt-5 inline-block rounded-lg bg-teal-800 px-4 py-2 text-center font-semibold text-white hover:bg-teal-700">
+                Voir la fiche
+              </a>
+            </div>
+          </article>
+
+          <!-- PLAGE DE NGOR -->
+          <article class="flex flex-col overflow-hidden rounded-xl bg-white shadow-md">
+            <div class="relative h-48 overflow-hidden">
+              <img src="images/plage-ngor.jpg" alt="Plage de Ngor" class="h-full w-full object-cover">
+
+              <span class="absolute bottom-4 left-4 rounded bg-white/90 px-2 py-1 text-sm font-semibold text-teal-950">
+                Loisirs
+              </span>
+            </div>
+
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="text-xl font-bold">Plage de Ngor</h3>
+              <p class="text-sm text-slate-500">Ngor, Almadies</p>
+
+              <p class="mt-3 flex-1 leading-relaxed text-slate-600">
+                Une plage animée face à l’île de Ngor, idéale pour se baigner ou déjeuner au bord de l’eau.
+              </p>
+
+              <a href="liste.html" class="mt-5 inline-block rounded-lg bg-teal-800 px-4 py-2 text-center font-semibold text-white hover:bg-teal-700">
+                Voir la fiche
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Appel à contribution -->
+    <section class="mx-auto flex max-w-6xl flex-col items-start gap-4 px-6 py-16 md:flex-row md:items-center md:justify-between">
+      <div>
+        <h2 class="text-2xl font-bold text-teal-900">Vous connaissez un lieu qui manque ?</h2>
+        <p class="mt-2 text-slate-600">
+          Ajoutez-le en quelques champs : nom, catégorie, adresse et horaires.
+        </p>
+      </div>
+
+      <a href="proposer.html" class="rounded-lg bg-amber-400 px-6 py-3 font-semibold text-teal-950 hover:bg-amber-300">
+        Proposer un lieu
+      </a>
+    </section>
+
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="bg-teal-950 text-teal-100">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-6 text-sm sm:flex-row sm:items-center sm:justify-between">
+      <p>Dakar Découverte, TP Tailwind CSS</p>
+      <p>Les lieux à voir dans la région de Dakar</p>
+    </div>
+  </footer>
+
+</body>
+</html>
