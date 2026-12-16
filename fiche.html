@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiche d’un lieu | Dakar Découverte</title>
+  <link href="./dist/output.css" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-white font-sans text-slate-800 antialiased">
+
+  <!-- En-tête -->
+  <header class="bg-teal-900 text-white">
+    <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
+      <a href="index.html" class="text-xl font-bold tracking-tight hover:text-amber-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">Dakar Découverte</a>
+      <ul class="flex flex-wrap items-center gap-2 text-sm font-medium">
+        <li><a href="index.html" class="rounded-md px-3 py-2 hover:bg-teal-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">Accueil</a></li>
+        <li><a href="liste.html" aria-current="page" class="rounded-md bg-teal-800 px-3 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">Les lieux</a></li>
+        <li><a href="proposer.html" class="rounded-md px-3 py-2 hover:bg-teal-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">Proposer un lieu</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="bg-slate-100">
+    <div class="mx-auto max-w-6xl px-6 py-10 md:py-14">
+
+      <!-- Bouton de retour -->
+      <a href="liste.html" class="inline-flex items-center gap-2 rounded-lg border-2 border-teal-800 bg-white px-4 py-2 font-semibold text-teal-900 transition hover:bg-teal-800 hover:text-white focus:outline-none focus-visible:ring-4 focus-visible:ring-teal-300">
+        <span aria-hidden="true">&larr;</span> Retour à la liste
+      </a>
+
+      <!-- Fiche du lieu (remplie par le script) -->
+      <article id="fiche" hidden class="mt-8 overflow-hidden rounded-xl bg-white shadow-md md:grid md:grid-cols-2">
+        <div class="relative h-72 overflow-hidden md:h-auto md:min-h-96">
+          <img id="fiche-image" src="" alt="" class="h-full w-full object-cover md:absolute md:inset-0">
+          <span id="fiche-categorie" class="absolute bottom-4 left-4 rounded px-2 py-1 text-sm font-semibold text-teal-950"></span>
+        </div>
+
+        <div class="flex flex-col p-6 md:p-8">
+          <h1 id="fiche-nom" class="text-3xl font-extrabold tracking-tight text-teal-900 sm:text-4xl"></h1>
+          <p class="mt-3 text-slate-500"><span class="font-semibold text-slate-700">Adresse :</span> <span id="fiche-adresse"></span></p>
+
+          <div id="fiche-description" class="mt-5 space-y-3 leading-relaxed text-slate-600"></div>
+
+          <div class="mt-6 rounded-lg border-l-4 border-amber-400 bg-amber-50 p-4">
+            <h2 class="font-bold text-teal-950">Horaires</h2>
+            <p id="fiche-horaires" class="mt-1 text-slate-700"></p>
+          </div>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="liste.html" class="rounded-lg bg-teal-800 px-5 py-3 text-center font-semibold text-white transition hover:bg-teal-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-teal-300">Voir tous les lieux</a>
+            <a href="proposer.html" class="rounded-lg border-2 border-teal-800 px-5 py-3 text-center font-semibold text-teal-900 transition hover:bg-teal-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-teal-300">Proposer un lieu</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Message si le lieu n'existe pas -->
+      <div id="introuvable" hidden class="mt-8 rounded-xl bg-white p-8 text-center shadow-md">
+        <h1 class="text-2xl font-bold text-teal-900">Lieu introuvable</h1>
+        <p class="mt-2 text-slate-600">Cette fiche n’existe pas. Retournez à la liste pour choisir un lieu.</p>
+        <a href="liste.html" class="mt-5 inline-block rounded-lg bg-teal-800 px-5 py-3 font-semibold text-white transition hover:bg-teal-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-teal-300">Retour à la liste</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="bg-teal-950 text-teal-100">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-6 text-sm sm:flex-row sm:items-center sm:justify-between">
+      <p>Dakar Découverte, TP Tailwind CSS</p>
+      <p>Les lieux à voir dans la région de Dakar</p>
+    </div>
+  </footer>
+
+  <script>
+    // Données des lieux : la clé correspond à ?lieu=... dans le lien de la liste
+    const lieux = {
+      "goree": {
+        nom: "Île de Gorée",
+        categorie: "Culture",
+        adresse: "Île de Gorée, baie de Dakar, Sénégal",
+        image: "images/goree.jpg",
+        description: [
+          "Située face à Dakar, l’île de Gorée est classée au patrimoine mondial de l’UNESCO. Elle est surtout connue pour son rôle dans l’histoire de la traite des esclaves, que rappelle la Maison des Esclaves.",
+          "On s’y promène à pied, car l’île est sans voiture. Ses ruelles sableuses, ses maisons colorées couvertes de bougainvilliers, ses petits musées et ses ateliers d’artistes en font une visite agréable à la journée."
+        ],
+        horaires: "On rejoint l’île en chaloupe depuis le port de Dakar. Les horaires des traversées et des musées varient selon la saison : il vaut mieux les vérifier avant de partir."
+      },
+      "lac-rose": {
+        nom: "Lac Rose",
+        categorie: "Nature",
+        adresse: "Lac Retba, Niaga, région de Dakar",
+        image: "images/lac-rose.jpg",
+        description: [
+          "Le lac Rose, ou lac Retba, est séparé de l’océan par un cordon de dunes. Sa forte concentration en sel et la présence de microalgues lui donnent des reflets roses, surtout en pleine lumière.",
+          "Sur ses rives, des ramasseurs de sel travaillent à la main. On peut observer cette récolte, faire une balade en barque ou en quad dans les dunes, et acheter du sel et de l’artisanat sur place."
+        ],
+        horaires: "Visite possible en journée. Les couleurs ressortent mieux en milieu de journée, par temps ensoleillé. Les horaires des activités varient selon les prestataires."
+      },
+      "plage-ngor": {
+        nom: "Plage de Ngor",
+        categorie: "Loisirs",
+        adresse: "Village de Ngor, Almadies, Dakar",
+        image: "images/plage-ngor.jpg",
+        description: [
+          "La plage de Ngor fait face à la petite île de Ngor, accessible en quelques minutes par pirogue. L’eau y est calme, ce qui en fait un bon endroit pour se baigner.",
+          "Le long de la plage, des restaurants servent du poisson frais. On y trouve aussi des écoles de surf, car la côte de Ngor est connue des surfeurs."
+        ],
+        horaires: "Accès libre à la plage. Les restaurants ouvrent en général à midi et le soir, mais les horaires changent d’un établissement à l’autre."
+      },
+      "monument-renaissance": {
+        nom: "Monument de la Renaissance africaine",
+        categorie: "Culture",
+        adresse: "Colline des Mamelles, Ouakam, Dakar",
+        image: "images/monument-renaissance.jpg",
+        description: [
+          "Inauguré en 2010, ce monument en bronze mesure environ 49 mètres. Il représente un homme, une femme et un enfant qui s’élancent vers l’avenir, et rend hommage à l’histoire et à la renaissance du continent africain.",
+          "Il se dresse sur l’une des collines des Mamelles. On peut accéder à ses abords et profiter d’une large vue sur Dakar et sur l’océan."
+        ],
+        horaires: "Visite en journée. Les horaires d’ouverture et les tarifs d’accès peuvent changer : il est préférable de les confirmer sur place."
+      },
+      "mosquee-divinite": {
+        nom: "Mosquée de la Divinité",
+        categorie: "Culture",
+        adresse: "Ouakam, Dakar",
+        image: "images/mosquee-divinite.jpg",
+        description: [
+          "Construite au bord de l’océan par la communauté layène, la mosquée de la Divinité se reconnaît à ses deux minarets blancs. Elle est bâtie face à la mer, ce qui crée un cadre très particulier.",
+          "C’est avant tout un lieu de culte. On peut en admirer l’architecture depuis l’extérieur et la côte rocheuse environnante, en restant discret et respectueux des fidèles."
+        ],
+        horaires: "Lieu de culte : il faut respecter les heures de prière et porter une tenue correcte. L’accès à l’intérieur dépend des consignes sur place."
+      },
+      "phare-mamelles": {
+        nom: "Phare des Mamelles",
+        categorie: "Loisirs",
+        adresse: "Colline des Mamelles, Dakar",
+        image: "images/phare-mamelles.jpg",
+        description: [
+          "Le phare des Mamelles est un phare historique construit au XIXe siècle. Il domine la ville depuis la colline des Mamelles, l’un des points les plus hauts de la presqu’île de Dakar.",
+          "Depuis ses abords, la vue panoramique s’étend sur Dakar, les Almadies et l’océan. C’est un bon endroit pour une balade et pour les photos, surtout en fin de journée."
+        ],
+        horaires: "Visite en journée. Les horaires d’accès peuvent varier : on conseille de se renseigner avant de se déplacer."
+      }
+    };
+
+    // Couleur de l'étiquette selon la catégorie (même code couleur que la liste)
+    const couleurs = {
+      "Culture": "bg-amber-400",
+      "Nature": "bg-emerald-400",
+      "Loisirs": "bg-sky-400"
+    };
+
+    // Lecture du paramètre ?lieu=... dans l'adresse de la page
+    const cle = new URLSearchParams(window.location.search).get("lieu");
+    const lieu = lieux[cle];
+
+    if (lieu) {
+      document.title = lieu.nom + " | Dakar Découverte";
+      document.getElementById("fiche-nom").textContent = lieu.nom;
+      document.getElementById("fiche-adresse").textContent = lieu.adresse;
+      document.getElementById("fiche-horaires").textContent = lieu.horaires;
+
+      const image = document.getElementById("fiche-image");
+      image.src = lieu.image;
+      image.alt = lieu.nom;
+
+      const categorie = document.getElementById("fiche-categorie");
+      categorie.textContent = lieu.categorie;
+      categorie.classList.add(couleurs[lieu.categorie]);
+
+      const description = document.getElementById("fiche-description");
+      lieu.description.forEach((texte) => {
+        const p = document.createElement("p");
+        p.textContent = texte;
+        description.appendChild(p);
+      });
+
+      document.getElementById("fiche").hidden = false;
+    } else {
+      document.getElementById("introuvable").hidden = false;
+    }
+  </script>
+</body>
+</html>
