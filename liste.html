@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les lieux | Dakar Découverte</title>
+  <link href="./dist/output.css" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-white font-sans text-slate-800 antialiased">
+  <header class="bg-teal-900 text-white">
+    <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
+      <a href="index.html" class="text-xl font-bold tracking-tight hover:text-amber-300">Dakar Découverte</a>
+      <ul class="flex flex-wrap items-center gap-2 text-sm font-medium">
+        <li><a href="index.html" class="rounded-md px-3 py-2 hover:bg-teal-800">Accueil</a></li>
+        <li><a href="liste.html" aria-current="page" class="rounded-md bg-teal-800 px-3 py-2">Les lieux</a></li>
+        <li><a href="proposer.html" class="rounded-md px-3 py-2 hover:bg-teal-800">Proposer un lieu</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="bg-teal-900 text-white">
+      <div class="mx-auto max-w-6xl px-6 py-12 md:py-16">
+        <p class="font-semibold text-amber-300">À explorer dans la région</p>
+        <h1 class="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">Les lieux de Dakar</h1>
+        <p class="mt-4 max-w-2xl text-lg leading-relaxed text-teal-100">
+          Découvrez des lieux culturels, des espaces naturels et des endroits pour vous détendre.
+        </p>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-6xl px-6 py-12">
+      <div class="mb-8 grid gap-4 rounded-xl bg-slate-100 p-5 sm:grid-cols-2">
+        <div>
+          <label for="search-place" class="mb-2 block font-semibold text-teal-950">Rechercher un lieu</label>
+          <input id="search-place" type="search" placeholder="Ex. Gorée, Ngor, Ouakam..."
+            class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-800 focus:border-teal-700 focus:outline-none">
+        </div>
+        <div>
+          <label for="category-filter" class="mb-2 block font-semibold text-teal-950">Filtrer par catégorie</label>
+          <select id="category-filter" class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-800 focus:border-teal-700 focus:outline-none">
+            <option value="all">Toutes les catégories</option>
+            <option value="culture">Culture</option>
+            <option value="nature">Nature</option>
+            <option value="loisirs">Loisirs</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="results-count" class="mb-5 text-sm text-slate-600" aria-live="polite">6 lieux affichés</p>
+
+      <div id="places-grid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <article class="place-card flex flex-col overflow-hidden rounded-xl bg-white shadow-md" data-name="Île de Gorée Dakar Sénégal patrimoine historique maisons colorées" data-category="culture">
+          <div class="relative h-48 overflow-hidden">
+            <img src="images/goree.jpg" alt="Vue de l’Île de Gorée" class="h-full w-full object-cover">
+            <span class="absolute bottom-4 left-4 rounded bg-white/90 px-2 py-1 text-sm font-semibold text-teal-950">Culture</span>
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <h2 class="text-xl font-bold">Île de Gorée</h2>
+            <p class="text-sm text-slate-500">Dakar, Sénégal</p>
+            <p class="mt-3 flex-1 leading-relaxed text-slate-600">Un lieu historique incontournable, connu pour son patrimoine culturel et ses maisons colorées.</p>
+            <a href="fiche.html?lieu=goree" class="mt-5 inline-block rounded-lg bg-teal-800 px-4 py-2 text-center font-semibold text-white hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-500">Voir la fiche</a>
+          </div>
+        </article>
+
+        <article class="place-card flex flex-col overflow-hidden rounded-xl bg-white shadow-md" data-name="Lac Rose Lac Retba Niaga sel dunes" data-category="nature">
+          <div class="relative h-48 overflow-hidden">
+            <img src="images/lac-rose.jpg" alt="Lac Rose à Niaga" class="h-full w-full object-cover">
+            <span class="absolute bottom-4 left-4 rounded bg-white/90 px-2 py-1 text-sm font-semibold text-teal-950">Nature</span>
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <h2 class="text-xl font-bold">Lac Rose</h2>
+            <p class="text-sm text-slate-500">Lac Retba, Niaga</p>
+            <p class="mt-3 flex-1 leading-relaxed text-slate-600">Un lac salé aux reflets roses, bordé de dunes, où l’on observe la récolte du sel.</p>
+            <a href="fiche.html?lieu=lac-rose" class="mt-5 inline-block rounded-lg bg-teal-800 px-4 py-2 text-center font-semibold text-white hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-500">Voir la fiche</a>
+          </div>
+        </article>
+
+        <article class="place-card flex flex-col overflow-hidden rounded-xl bg-white shadow-md" data-name="Plage de Ngor Ngor Almadies baignade océan" data-category="loisirs">
+          <div class="relative h-48 overflow-hidden">
+            <img src="images/plage-ngor.jpg" alt="Plage de Ngor" class="h-full w-full object-cover">
+            <span class="absolute bottom-4 left-4 rounded bg-white/90 px-2 py-1 text-sm font-semibold text-teal-950">Loisirs</span>
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <h2 class="text-xl font-bold">Plage de Ngor</h2>
+            <p class="text-sm text-slate-500">Ngor, Almadies</p>
+            <p class="mt-3 flex-1 leading-relaxed text-slate-600">Une plage animée face à l’île de Ngor, idéale pour se baigner ou déjeuner au bord de l’eau.</p>
+            <a href="fiche.html?lieu=plage-ngor" class="mt-5 inline-block rounded-lg bg-teal-800 px-4 py-2 text-center font-semibold text-white hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-500">Voir la fiche</a>
+          </div>
+        </article>
+
+        <article class="place-card flex flex-col overflow-hidden rounded-xl bg-white shadow-md" data-name="Monument de la Renaissance africaine Ouakam Dakar statue" data-category="culture">
+          <div class="relative h-48 overflow-hidden">
+            <img src="images/monument-renaissance.jpg" alt="Monument de la Renaissance africaine" class="h-full w-full object-cover">
+            <span class="absolute bottom-4 left-4 rounded bg-white/90 px-2 py-1 text-sm font-semibold text-teal-950">Culture</span>
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <h2 class="text-xl font-bold">Monument de la Renaissance africaine</h2>
+            <p class="text-sm text-slate-500">Ouakam, Dakar</p>
+            <p class="mt-3 flex-1 leading-relaxed text-slate-600">Une statue monumentale qui rend hommage à l’histoire et à l’avenir du continent africain.</p>
+            <a href="fiche.html?lieu=monument-renaissance" class="mt-5 inline-block rounded-lg bg-teal-800 px-4 py-2 text-center font-semibold text-white hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-500">Voir la fiche</a>
+          </div>
+        </article>
+
+        <article class="place-card flex flex-col overflow-hidden rounded-xl bg-white shadow-md" data-name="Mosquée de la Divinité Ouakam Dakar minarets océan" data-category="culture">
+          <div class="relative h-48 overflow-hidden">
+            <img src="images/mosquee-divinite.jpg" alt="Mosquée de la Divinité" class="h-full w-full object-cover">
+            <span class="absolute bottom-4 left-4 rounded bg-white/90 px-2 py-1 text-sm font-semibold text-teal-950">Culture</span>
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <h2 class="text-xl font-bold">Mosquée de la Divinité</h2>
+            <p class="text-sm text-slate-500">Ouakam, Dakar</p>
+            <p class="mt-3 flex-1 leading-relaxed text-slate-600">Une mosquée remarquable au bord de l’océan, reconnaissable à ses deux minarets.</p>
+            <a href="fiche.html?lieu=mosquee-divinite" class="mt-5 inline-block rounded-lg bg-teal-800 px-4 py-2 text-center font-semibold text-white hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-500">Voir la fiche</a>
+          </div>
+        </article>
+
+        <article class="place-card flex flex-col overflow-hidden rounded-xl bg-white shadow-md" data-name="Phare des Mamelles Mamelles Dakar phare vue panoramique" data-category="loisirs">
+          <div class="relative h-48 overflow-hidden">
+            <img src="images/phare-mamelles.jpg" alt="Phare des Mamelles" class="h-full w-full object-cover">
+            <span class="absolute bottom-4 left-4 rounded bg-white/90 px-2 py-1 text-sm font-semibold text-teal-950">Loisirs</span>
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <h2 class="text-xl font-bold">Phare des Mamelles</h2>
+            <p class="text-sm text-slate-500">Mamelles, Dakar</p>
+            <p class="mt-3 flex-1 leading-relaxed text-slate-600">Un phare historique perché sur les Mamelles, avec une vue panoramique sur Dakar et l’océan.</p>
+            <a href="fiche.html?lieu=phare-mamelles" class="mt-5 inline-block rounded-lg bg-teal-800 px-4 py-2 text-center font-semibold text-white hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-500">Voir la fiche</a>
+          </div>
+        </article>
+      </div>
+
+      <p id="no-results" class="mt-8 hidden rounded-lg bg-amber-50 p-5 text-center text-teal-950">
+        Aucun lieu ne correspond à votre recherche. Essayez un autre nom ou une autre catégorie.
+      </p>
+    </section>
+  </main>
+
+  <footer class="bg-teal-950 text-teal-100">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-6 text-sm sm:flex-row sm:items-center sm:justify-between">
+      <p>Dakar Découverte, TP Tailwind CSS</p>
+      <p>Les lieux à voir dans la région de Dakar</p>
+    </div>
+  </footer>
+
+  <script>
+    const searchInput = document.querySelector("#search-place");
+    const categoryFilter = document.querySelector("#category-filter");
+    const cards = [...document.querySelectorAll(".place-card")];
+    const resultCount = document.querySelector("#results-count");
+    const noResults = document.querySelector("#no-results");
+
+    function normalizeText(value) {
+      return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    }
+
+    function filterPlaces() {
+      const query = normalizeText(searchInput.value);
+      const category = categoryFilter.value;
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const matchesName = normalizeText(card.dataset.name).includes(query);
+        const matchesCategory = category === "all" || card.dataset.category === category;
+        const isVisible = matchesName && matchesCategory;
+        card.classList.toggle("hidden", !isVisible);
+        if (isVisible) visibleCount += 1;
+      });
+
+      resultCount.textContent = visibleCount + (visibleCount > 1 ? " lieux affichés" : " lieu affiché");
+      noResults.classList.toggle("hidden", visibleCount !== 0);
+    }
+
+    searchInput.addEventListener("input", filterPlaces);
+    categoryFilter.addEventListener("change", filterPlaces);
+  </script>
+</body>
+</html>
