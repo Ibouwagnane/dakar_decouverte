@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proposer un lieu | Dakar Découverte</title>
+  <link href="./dist/output.css" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-white font-sans text-slate-800 antialiased">
+
+  <!-- En-tête -->
+  <header class="bg-teal-900 text-white">
+    <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
+      <a href="index.html" class="text-xl font-bold tracking-tight hover:text-amber-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">Dakar Découverte</a>
+      <ul class="flex flex-wrap items-center gap-2 text-sm font-medium">
+        <li><a href="index.html" class="rounded-md px-3 py-2 hover:bg-teal-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">Accueil</a></li>
+        <li><a href="liste.html" class="rounded-md px-3 py-2 hover:bg-teal-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">Les lieux</a></li>
+        <li><a href="proposer.html" aria-current="page" class="rounded-md bg-teal-800 px-3 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">Proposer un lieu</a></li>
+      </ul>
+    </nav>
+
+    <div class="mx-auto max-w-6xl px-6 pb-10 pt-6 md:pb-14">
+      <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Proposer un lieu</h1>
+      <p class="mt-3 max-w-2xl text-lg leading-relaxed text-teal-100">
+        Vous connaissez une adresse à faire découvrir ? Remplissez le formulaire, elle pourra rejoindre la liste.
+      </p>
+    </div>
+  </header>
+
+  <main class="bg-slate-100">
+    <div class="mx-auto grid max-w-6xl gap-8 px-6 py-12 md:grid-cols-3">
+
+      <!-- Formulaire -->
+      <section class="md:col-span-2">
+
+        <!-- Message de confirmation (affiché après l'envoi) -->
+        <div id="confirmation" hidden tabindex="-1" role="status" class="mb-6 rounded-xl border-l-4 border-emerald-500 bg-emerald-50 p-5 focus:outline-none">
+          <h2 class="font-bold text-emerald-900">Merci pour votre proposition !</h2>
+          <p id="confirmation-texte" class="mt-1 text-emerald-900"></p>
+          <p class="mt-2 text-sm text-emerald-800">Le lieu est enregistré dans ce navigateur. L’enregistrement partagé avec un serveur sera ajouté avec Angular.</p>
+          <a href="liste.html" class="mt-4 inline-block rounded-lg bg-teal-800 px-4 py-2 font-semibold text-white transition hover:bg-teal-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-teal-300">Voir la liste</a>
+        </div>
+
+        <form id="form-lieu" class="rounded-xl bg-white p-6 shadow-md md:p-8">
+          <p class="mb-6 text-sm text-slate-500">Les champs marqués d’une étoile (<span class="font-bold text-red-600">*</span>) sont obligatoires.</p>
+
+          <div class="grid gap-6 sm:grid-cols-2">
+
+            <div>
+              <label for="nom" class="mb-2 block font-semibold text-teal-950">Nom du lieu <span class="text-red-600">*</span></label>
+              <input id="nom" name="nom" type="text" required placeholder="Ex. Village des Arts"
+                class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-800 transition hover:border-slate-400 focus:border-teal-700 focus:outline-none focus:ring-4 focus:ring-teal-200">
+            </div>
+
+            <div>
+              <label for="categorie" class="mb-2 block font-semibold text-teal-950">Catégorie <span class="text-red-600">*</span></label>
+              <select id="categorie" name="categorie" required
+                class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-800 transition hover:border-slate-400 focus:border-teal-700 focus:outline-none focus:ring-4 focus:ring-teal-200">
+                <option value="">Choisir une catégorie</option>
+                <option value="Culture">Culture</option>
+                <option value="Nature">Nature</option>
+                <option value="Loisirs">Loisirs</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="adresse" class="mb-2 block font-semibold text-teal-950">Adresse ou zone <span class="text-red-600">*</span></label>
+              <input id="adresse" name="adresse" type="text" required placeholder="Ex. Ouakam, Dakar"
+                class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-800 transition hover:border-slate-400 focus:border-teal-700 focus:outline-none focus:ring-4 focus:ring-teal-200">
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="description" class="mb-2 block font-semibold text-teal-950">Description <span class="text-red-600">*</span></label>
+              <textarea id="description" name="description" rows="5" required placeholder="Décrivez le lieu : ce qu’on y voit, ce qu’on y fait..."
+                class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-800 transition hover:border-slate-400 focus:border-teal-700 focus:outline-none focus:ring-4 focus:ring-teal-200"></textarea>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="image" class="mb-2 block font-semibold text-teal-950">Adresse de l’image <span class="font-normal text-slate-500">(facultatif)</span></label>
+              <input id="image" name="image" type="url" placeholder="https://exemple.com/photo.jpg" aria-describedby="aide-image"
+                class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-800 transition hover:border-slate-400 focus:border-teal-700 focus:outline-none focus:ring-4 focus:ring-teal-200">
+              <p id="aide-image" class="mt-1 text-sm text-slate-500">Lien vers une photo du lieu, commençant par https://</p>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="horaires" class="mb-2 block font-semibold text-teal-950">Horaires <span class="text-red-600">*</span></label>
+              <input id="horaires" name="horaires" type="text" required placeholder="Ex. Tous les jours de 9h à 18h, ou « à confirmer sur place »" aria-describedby="aide-horaires"
+                class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-800 transition hover:border-slate-400 focus:border-teal-700 focus:outline-none focus:ring-4 focus:ring-teal-200">
+              <p id="aide-horaires" class="mt-1 text-sm text-slate-500">Si vous ne connaissez pas les horaires exacts, donnez une indication.</p>
+            </div>
+
+          </div>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <button type="submit" class="rounded-lg bg-amber-400 px-6 py-3 font-semibold text-teal-950 transition hover:bg-amber-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-200">
+              Envoyer ma proposition
+            </button>
+            <button type="reset" class="rounded-lg border-2 border-teal-800 px-6 py-3 font-semibold text-teal-900 transition hover:bg-teal-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-teal-300">
+              Effacer
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Conseils -->
+      <aside class="h-fit rounded-xl bg-white p-6 shadow-md">
+        <h2 class="text-lg font-bold text-teal-900">Avant d’envoyer</h2>
+        <ul class="mt-4 space-y-3 leading-relaxed text-slate-600">
+          <li class="border-l-4 border-teal-700 pl-3">Vérifiez que le lieu n’est pas déjà dans <a href="liste.html" class="font-semibold text-teal-800 underline underline-offset-4 hover:text-teal-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">la liste</a>.</li>
+          <li class="border-l-4 border-teal-700 pl-3">Choisissez la catégorie la plus proche : culture, nature ou loisirs.</li>
+          <li class="border-l-4 border-teal-700 pl-3">Précisez la zone ou le quartier pour qu’on retrouve facilement le lieu.</li>
+          <li class="border-l-4 border-teal-700 pl-3">Une courte description claire vaut mieux qu’un long texte.</li>
+        </ul>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="bg-teal-950 text-teal-100">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-6 text-sm sm:flex-row sm:items-center sm:justify-between">
+      <p>Dakar Découverte, TP Tailwind CSS</p>
+      <p>Les lieux à voir dans la région de Dakar</p>
+    </div>
+  </footer>
+
+  <script>
+    // Enregistrement du lieu proposé et affichage d'une confirmation
+    const formulaire = document.querySelector("#form-lieu");
+    const confirmation = document.querySelector("#confirmation");
+    const texte = document.querySelector("#confirmation-texte");
+
+    formulaire.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const donnees = new FormData(formulaire);
+
+      // On garde le lieu dans le navigateur (localStorage) pour l'afficher dans la liste
+      const lieu = {
+        cle: "prop-" + Date.now(),
+        nom: donnees.get("nom").trim(),
+        categorie: donnees.get("categorie"),
+        adresse: donnees.get("adresse").trim(),
+        description: donnees.get("description").trim(),
+        image: donnees.get("image").trim(),
+        horaires: donnees.get("horaires").trim()
+      };
+      let existants = [];
+      try { existants = JSON.parse(localStorage.getItem("lieuxProposes") || "[]"); } catch (e) { existants = []; }
+      existants.push(lieu);
+      try { localStorage.setItem("lieuxProposes", JSON.stringify(existants)); } catch (e) { /* stockage indisponible */ }
+
+      texte.textContent = "Votre lieu « " + lieu.nom + " » (" + lieu.categorie + ", " + lieu.adresse + ") a été ajouté à la liste.";
+      confirmation.hidden = false;
+      formulaire.reset();
+      confirmation.focus();
+      confirmation.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  </script>
+</body>
+</html>
